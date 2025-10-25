@@ -1,0 +1,23 @@
+﻿@model DoctorScheduleViewModel
+
+<div class="container mt-4">
+    <h2 class="text-danger mb-3">Delete Schedule</h2>
+    <p>Are you sure you want to delete this schedule?</p>
+
+    <dl class="row">
+        <dt class="col-sm-3">Day</dt>
+        <dd class="col-sm-9">@Model.DayOfWeek</dd>
+
+        <dt class="col-sm-3">Start Time</dt>
+        <dd class="col-sm-9">@Model.StartTime.ToString(@"hh\:mm")</dd>
+
+        <dt class="col-sm-3">End Time</dt>
+        <dd class="col-sm-9">@Model.EndTime.ToString(@"hh\:mm")</dd>
+    </dl>
+
+    <form asp-action="DeleteSchedule" method="post">
+        <input type="hidden" asp-for="DoctorId" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Schedules" asp-route-id="@Model.DoctorId" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

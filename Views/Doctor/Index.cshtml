@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Doctor>
+
+@{
+    ViewData["Title"] = "Doctors List";
+}
+
+<h2>🩺 Doctors</h2>
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success">@TempData["success"]</div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">➕ Add Doctor</a>
+
+<table class="table table-bordered text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Specialty</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr><td colspan="4">No doctors available</td></tr>
+        }
+        else
+        {
+            int i = 1;
+            foreach (var doc in Model)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>@doc.Name</td>
+                    <td>@doc.Specialty.Name</td>
+                    <td>
+                        <a asp-action="AddSchedule" asp-route-doctorId="@doc.Id" class="btn btn-sm btn-success">Add Schedule</a>
+                        <a asp-action="Update" asp-route-id="@doc.Id" class="btn btn-sm btn-success">Edit</a>
+                        <a class="btn btn-sm btn-info text-white" asp-action="Schedules" asp-route-id="@doc.Id">
+                            <i class="fas fa-list-ul"></i> Schedules
+                        </a> 
+                    </td>
+                </tr>
+                i++;
+            }
+        }
+    </tbody>
+</table>

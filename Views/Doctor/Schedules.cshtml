@@ -1,0 +1,53 @@
+﻿@model List<DoctorScheduleViewModel>
+
+@{
+    ViewData["Title"] = "Doctor Schedules";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3 text-primary">
+        Schedules for @ViewBag.DoctorName (@ViewBag.Specialty)
+    </h2>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-warning">
+            No schedules found for this doctor.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Day</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var schedule in Model)
+                {
+                    <tr>
+                        <td>@schedule.DayOfWeek</td>
+                        <td>@schedule.StartTime.ToString(@"hh\:mm")</td>
+                        <td>@schedule.EndTime.ToString(@"hh\:mm")</td>
+                        <td>
+                            <a class="btn btn-sm btn-warning me-1" asp-action="EditSchedule" asp-route-id="@schedule.Id">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <a class="btn btn-sm btn-danger me-1" asp-action="DeleteSchedule" asp-route-id="@schedule.Id">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Doctors
+    </a>
+</div>

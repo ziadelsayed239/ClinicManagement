@@ -1,0 +1,47 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<h2 class="mb-4">📅 Appointments List</h2>
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success">@TempData["success"]</div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">➕ Add New Appointment</a>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr><td colspan="5" class="text-muted">No appointments found</td></tr>
+        }
+        else
+        {
+            int i = 1;
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>@item.DoctorName</td>
+                    <td>@item.PatientName</td>
+                    <td>@item.Date</td>
+                    <td>@item.Time</td>
+                </tr>
+                i++;
+            }
+        }
+    </tbody>
+</table>

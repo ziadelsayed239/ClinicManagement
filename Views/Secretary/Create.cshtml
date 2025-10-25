@@ -1,0 +1,90 @@
+﻿@model AppointmentViewModel
+
+@{
+    ViewData["Title"] = "Create Appointment";
+}
+
+<h2 class="mb-4">🗓️ Add New Appointment</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="form-label">Doctor</label>
+            <select asp-for="DoctorId" class="form-select" id="DoctorId" required>
+                <option value="">-- Select Doctor --</option>
+                @foreach (var doctor in ViewBag.Doctors)
+                {
+                    <option value="@doctor.Id">@doctor.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Patient</label>
+            <select asp-for="PatientId" class="form-select" id="PatientId" required>
+                <option value="">-- Select Patient --</option>
+                @foreach (var patient in ViewBag.Patients)
+                {
+                    <option value="@patient.Id">@patient.FullName</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="form-label">Date</label>
+            <input asp-for="AppointmentDate" class="form-control" type="date" id="AppointmentDate" required />
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Available Time</label>
+            <select asp-for="StartTime" class="form-select" id="TimeSlot" required>
+                <option value="">-- Select Time Slot --</option>
+            </select>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">💾 Save Appointment</button>
+    <a asp-action="Index" class="btn btn-secondary">↩️ Back</a>
+</form>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            function loadSlots() {
+                const doctorId = $("#DoctorId").val();
+                const date = $("#AppointmentDate").val();
+
+                if (doctorId && date) {
+                    $.ajax({
+                        url: '/Secretary/GetAvailableSlots',
+                        type: 'GET',
+                        data: { doctorId: doctorId, date: date },
+                        success: function (data) {
+                            const select = $("#TimeSlot");
+                            select.empty();
+                            select.append(`<option value="">-- Select Time Slot --</option>`);
+
+                            if (data.length === 0) {
+                                select.append(`<option disabled>No available slots</option>`);
+                            } else {
+                                data.forEach(slot => {
+                                    select.append(`<option value="${slot}">${slot}</option>`);
+                                });
+                            }
+                        },
+                        error: function () {
+                            alert("❌ Error loading time slots");
+                        }
+                    });
+                }
+            }
+
+            $("#DoctorId, #AppointmentDate").on("change", loadSlots);
+        });
+    </script>
+}
